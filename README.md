@@ -13,7 +13,7 @@ listening stats. SomaFM is listener supported, so please
 
 ## Install
 
-Unzip `q2-somafm.zip` and copy the hidden `.somafm` folder to the card's top level. Eject
+Download `q2-somafm.zip` from [Releases](https://github.com/causeburn/q2-somafm/releases/latest), unzip it and copy the hidden `.somafm` folder to the card's top level. Eject
 and unplug. SomaFM is in **Streaming**. It needs Wi-Fi and Q2 Pod 2.0.8 for everything here.
 
 **Exit SomaFM**, last on the menu, stops the music and closes the app at once. Leaving with Return
