@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/banner.png" alt="soma fm, stamped UNOFFICIAL" width="800"></p>
+<p align="center"><img src="docs/banner-black.png" alt="soma fm, stamped UNOFFICIAL" width="800"></p>
 
 # SomaFM for the Shanling Q2
 
