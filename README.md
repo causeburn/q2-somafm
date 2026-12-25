@@ -11,6 +11,8 @@ pictures, Cover Flow, song titles, favourites, On Now, genres, recent songs, a d
 listening stats. SomaFM is listener supported, so please
 [support them](https://somafm.com/support/) if you enjoy it.
 
+Created by [causeburn](https://github.com/causeburn), built with Claude.
+
 ## Install
 
 Download `q2-somafm.zip` from [Releases](https://github.com/causeburn/q2-somafm/releases/latest), unzip it and copy the hidden `.somafm` folder to the card's top level. Eject
