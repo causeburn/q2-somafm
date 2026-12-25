@@ -1,0 +1,36 @@
+#!/bin/sh
+# Installed as run in the app folder. Q2 Pod runs it when SomaFM's page opens. It runs from /tmp,
+# never the card, so nothing keeps the card busy and USB storage can always take it. The loop
+# restarts the app after a failure, waiting 5 s and doubling to a minute; an exit of 0 (the app's
+# own, after ten idle minutes) ends it. Q2 Pod stops it with a TERM to the loop's pid in
+# /tmp/q2-somafm. Adapted from q2-radio's (GPL-3.0).
+pid=/tmp/q2-somafm
+if [ "$1" != --loop ]; then
+    [ -f $pid ] && kill -0 "$(cat $pid)" 2>/dev/null && exit 0
+    dir=${Q2_APP_DIR:-$(cd "$(dirname "$0")" && pwd)}
+    [ -n "$dir" ] || exit 1
+    export Q2_APP_DIR="$dir"
+    cp -f "$dir/q2-somafm" /tmp/q2-somafm.bin && chmod 755 /tmp/q2-somafm.bin || exit 1
+    cp -f "$0" /tmp/q2-somafm.run || exit 1
+    cd /tmp
+    exec /bin/sh /tmp/q2-somafm.run --loop
+fi
+(
+    echo 1000 > /proc/self/oom_score_adj # the app goes before Q2 Pod's demo
+    child=
+    trap '[ -n "$child" ] && kill -TERM $child 2>/dev/null && wait $child; rm -f /tmp/q2-somafm.bin /tmp/q2-somafm.run $pid; exit 0' TERM INT
+    delay=5
+    while :; do
+        /tmp/q2-somafm.bin &
+        child=$!
+        wait $child
+        code=$?
+        child=
+        [ $code = 0 ] && break
+        sleep $delay &
+        wait $! # a TERM ends the wait at once
+        [ $delay -lt 60 ] && delay=$((delay * 2))
+    done
+    rm -f /tmp/q2-somafm.bin /tmp/q2-somafm.run $pid
+) </dev/null >/dev/null 2>&1 &
+echo $! > $pid
