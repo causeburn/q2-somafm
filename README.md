@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" alt="soma fm, stamped UNOFFICIAL" width="800"></p>
+
 # SomaFM for the Shanling Q2
 
 > **This is an unofficial app.** It is a fan project, not made, endorsed or supported by SomaFM. SomaFM's
